@@ -2,6 +2,13 @@ import { ShortlistDashboard } from "@/components/sections/shortlist-dashboard";
 import { getUniversities } from "@/lib/queries/universities";
 import { getCourseListings } from "@/lib/queries/courses";
 import { formatCourseFee } from "@/lib/utils";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "My Shortlist",
+  description: "Your shortlisted universities and courses.",
+  path: "/shortlist",
+});
 
 export default async function ShortlistPage({
   searchParams,

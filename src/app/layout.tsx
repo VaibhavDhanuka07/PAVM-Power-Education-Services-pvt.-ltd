@@ -30,12 +30,6 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: SITE.url,
-    languages: {
-      "en-IN": SITE.url,
-      "en-US": SITE.url,
-      "en-GB": SITE.url,
-      "x-default": SITE.url,
-    },
   },
   openGraph: {
     type: "website",

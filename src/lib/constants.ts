@@ -1,6 +1,6 @@
 export const SITE = {
   name: "PAVM Power Education Services Pvt. Ltd.",
-  url: "https://www.onlineuniversityedu.in",
+  url: "https://www.onlineuniversityedu.com",
   description:
     "PAVM Power Education Services Pvt. Ltd. offers premium university discovery, admissions guidance, and career-focused program pathways for global learners.",
 };

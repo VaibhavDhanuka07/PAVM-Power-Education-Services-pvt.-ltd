@@ -5,6 +5,24 @@ import { Film, Images } from "lucide-react";
 import { getUniversityBySlug } from "@/lib/queries/universities";
 import { getUniversityMedia } from "@/lib/university-media";
 import { UniversityVideoPlayer } from "@/components/sections/university-video-player";
+import { buildMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const university = await getUniversityBySlug(params.slug);
+  if (!university) {
+    return buildMetadata({
+      title: "University Media",
+      description: "University photo and video gallery.",
+      path: `/universities/${params.slug}/media`,
+    });
+  }
+  return buildMetadata({
+    title: `${university.name} Photos & Videos`,
+    description: `Campus photos and videos of ${university.name}, ${university.location}.`,
+    path: `/universities/${university.slug}/media`,
+    image: university.logo ?? undefined,
+  });
+}
 
 export default async function UniversityMediaPage({ params }: { params: { slug: string } }) {
   const university = await getUniversityBySlug(params.slug);

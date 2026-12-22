@@ -1,26 +1,41 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/constants";
 
+// Pages that must never be indexed: auth, dashboards and personal tools.
+const NO_INDEX_PREFIXES = [
+  "/admin",
+  "/login",
+  "/signup",
+  "/logout",
+  "/student",
+  "/associate",
+  "/shortlist",
+  "/application-tracking",
+];
+
 export function buildMetadata(params: {
   title: string;
   description: string;
   path?: string;
   image?: string;
+  noIndex?: boolean;
 }): Metadata {
-  const canonical = `${SITE.url}${params.path || ""}`;
+  const path = params.path || "";
+  const canonical = `${SITE.url}${path === "/" ? "" : path}`;
+  const noIndex =
+    params.noIndex ?? NO_INDEX_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 
   return {
-    title: `${params.title} | ${SITE.name}`,
+    // The root layout title template appends "| <site name>", so keep this bare
+    // to avoid the duplicated suffix in search results.
+    title: params.title,
     description: params.description,
     alternates: {
       canonical,
-      languages: {
-        "en-IN": canonical,
-        "en-US": canonical,
-        "en-GB": canonical,
-        "x-default": canonical,
-      },
     },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
     openGraph: {
       title: params.title,
       description: params.description,
@@ -38,5 +53,3 @@ export function buildMetadata(params: {
     },
   };
 }
-
-
